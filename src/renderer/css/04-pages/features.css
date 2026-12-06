@@ -165,6 +165,10 @@
     --ic: #ff7043;
   }
 
+  .tracker-icon {
+    --ic: #26c6da;
+  }
+
   .livestreams-icon {
     --ic: #4cd964;
   }

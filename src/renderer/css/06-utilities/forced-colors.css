@@ -64,6 +64,8 @@
     .q-reciter[aria-current="true"],
     .ayah-translation-row.is-target,
     .tb-chip-btn[aria-pressed="true"],
+    .pt-late[aria-pressed="true"],
+    .pt-item.is-done .pt-check,
     .vf-date-block,
     .hc-day.is-selected,
     .segmented-option input:checked + .segmented-label,
