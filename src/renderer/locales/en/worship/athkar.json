@@ -40,5 +40,14 @@
   "akPanelHide": "Hide categories",
   "akPanelShow": "Show categories",
   "akOpenSunnah": "Read it on sunnah.com",
-  "akOpenQuran": "Open it in the Quran"
+  "akOpenQuran": "Open it in the Quran",
+  "akSectionLife": "Daily life",
+  "cat_travel": "Travel",
+  "cat_food": "Food",
+  "cat_mosque": "Mosque",
+  "cat_toilet": "Entering the toilet",
+  "cat_illness": "Illness",
+  "cat_rain": "Rain and wind",
+  "cat_worry": "Worry and distress",
+  "cat_sneeze": "Sneezing"
 }

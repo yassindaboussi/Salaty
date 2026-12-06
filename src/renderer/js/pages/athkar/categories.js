@@ -1,6 +1,7 @@
 "use strict";
 
-// The categories in the side panel: two sections (the daily athkar, then the duas), their icons
+// The categories in the side panel: three sections (the daily athkar, the duas of daily life,
+// then the other duas), their icons
 // and their names in the app language. The names in adkar.json are Arabic and are the lookup
 // keys, so they stay as they are. A category the data has but this list does not shows at the
 // end of the second section with its Arabic name.
@@ -19,6 +20,19 @@ const SECTIONS = [
       },
       { name: "أذكار النوم", key: "cat_sleep", icon: "fa-moon" },
       { name: "أذكار الاستيقاظ", key: "cat_wake", icon: "fa-bed" },
+    ],
+  },
+  {
+    key: "akSectionLife",
+    categories: [
+      { name: "أدعية السفر", key: "cat_travel", icon: "fa-route" },
+      { name: "أدعية الطعام", key: "cat_food", icon: "fa-utensils" },
+      { name: "دعاء المسجد", key: "cat_mosque", icon: "fa-door-open" },
+      { name: "دعاء دخول الخلاء", key: "cat_toilet", icon: "fa-restroom" },
+      { name: "أدعية المرض", key: "cat_illness", icon: "fa-kit-medical" },
+      { name: "أدعية المطر والريح", key: "cat_rain", icon: "fa-cloud-rain" },
+      { name: "أدعية الهم والكرب", key: "cat_worry", icon: "fa-heart-crack" },
+      { name: "أدعية العطاس", key: "cat_sneeze", icon: "fa-head-side-cough" },
     ],
   },
   {
