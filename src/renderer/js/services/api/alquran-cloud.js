@@ -3,22 +3,30 @@
 // Surah text for the Quran reader. The Arabic (Hafs) always comes from the bundled data: it works
 // offline, matches the bundled Quran font, and has the Bismillah only where it is an ayah (1:1).
 // (AlQuran Cloud's text puts it at the start of ayah 1 of every surah, which doubled it under
-// the page's own Bismillah line.) Translations come from AlQuran Cloud; Sahih International is
-// also bundled, so it works offline too. Qalun and Warsh (data/quran-qalun.json, quran-warsh.json,
+// the page's own Bismillah line.) Sahih International is bundled inside Quran.json; the QuranEnc
+// translations (data/quranenc-translations.json, built by scripts/build-quranenc.js) are bundled
+// one file each; Muhammad Asad's comes from AlQuran Cloud (© Pola Hamida Asad, so online only). Qalun and Warsh (data/quran-qalun.json, quran-warsh.json,
 // from the King Fahd Complex) are bundled too; they count the ayahs the Madani way, so the
 // translations (numbered like Hafs) are not offered with them.
 
+const QURANENC = require("../../../data/quranenc-translations.json");
+
 const ALQURAN_CLOUD_API = "https://api.alquran.cloud/v1";
 
-/** The translations offered (AlQuran Cloud edition ids). */
-const TRANSLATIONS = new Set(["en.sahih", "en.asad", "fr.hamidullah"]);
+/** The translations offered: "language.name" ids. */
+const TRANSLATIONS = new Set([
+  "en.sahih",
+  "en.asad",
+  ...QURANENC.map((/** @type {{ id: string }} */ q) => q.id),
+]);
 const BUNDLED_TRANSLATION = "en.sahih"; // inside Quran.json
-// Bundled on their own: Hamidullah (French) from Tanzil.net, free for non-commercial use with
-// credit (https://tanzil.net/trans/). Muhammad Asad's stays online: © Pola Hamida Asad.
-/** @type {Record<string, string>} */
-const BUNDLED_FILES = {
-  "fr.hamidullah": "../../data/translation-fr-hamidullah.json",
-};
+/** A saved choice that was replaced → its replacement. */
+const RENAMED = { "fr.hamidullah": "fr.rashid" };
+/** @param {string} edition */
+const bundledFile = (edition) => `../../data/translation-${edition}.json`;
+/** @param {string} edition */
+const isBundledFile = (edition) =>
+  QURANENC.some((/** @type {{ id: string }} */ q) => q.id === edition);
 // a slow or dead network gives up after this, and the reader says the translation is offline
 const FETCH_TIMEOUT_MS = 15000;
 
@@ -103,7 +111,7 @@ const bundledFiles = new Map();
 function bundledTranslation(edition) {
   let data = bundledFiles.get(edition);
   if (!data) {
-    data = fetch(BUNDLED_FILES[edition])
+    data = fetch(bundledFile(edition))
       .then((res) => {
         if (!res.ok)
           throw new Error(`Failed to load ${edition} (${res.status})`);
@@ -155,10 +163,10 @@ async function fetchQuranSurah(surahNum, translationId, riwaya = "hafs") {
   /** @type {(string | null)[] | null} */
   let translations = null;
   if (wanted) {
-    // the bundled copies (Sahih International, Hamidullah); the network for the others
+    // the bundled copies (Sahih International, QuranEnc); the network for Asad
     if (translationId === BUNDLED_TRANSLATION)
       translations = verses.map((v) => v.en || null);
-    else if (BUNDLED_FILES[translationId])
+    else if (isBundledFile(translationId))
       translations =
         (await bundledTranslation(translationId))[surahNum - 1] ?? null;
     else translations = await onlineTranslation(surahNum, translationId);
@@ -210,9 +218,9 @@ async function allVerses() {
   );
 }
 
-/** Every ayah of the bundled French translation (Hamidullah), for the search. */
+/** Every ayah of the bundled French translation (Rachid Maach), for the search. */
 async function frenchVerses() {
-  const surahs = await bundledTranslation("fr.hamidullah");
+  const surahs = await bundledTranslation("fr.rashid");
   return surahs.flatMap((ayahs, s) =>
     ayahs.map((text, a) => ({ surah: s + 1, ayah: a + 1, text })),
   );
@@ -233,4 +241,6 @@ module.exports = {
   allVerses,
   frenchVerses,
   TRANSLATIONS,
+  RENAMED,
+  QURANENC,
 };

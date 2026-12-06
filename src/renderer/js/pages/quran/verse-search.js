@@ -14,7 +14,7 @@
 //
 // Where the text comes from:
 //   Arabic letters typed      the bundled Hafs text (offline)
-//   Latin, French interface   the bundled Hamidullah translation (offline)
+//   Latin, French interface   the bundled Rachid Maach translation (offline)
 //   Latin, other interfaces   the bundled Sahih International translation (offline)
 const { normalizeForSearch } = require("../../utils/search-text");
 const { allVerses, frenchVerses } = require("../../services/api/alquran-cloud");

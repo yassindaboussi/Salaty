@@ -85,7 +85,8 @@ A desktop app that brings together what a Muslim needs every day: prayer times, 
 - A reader that shows the verses as continuous Mushaf text, not one card per verse
 - Browse by surah or by juz
 - Three riwayat: Hafs, Qalun and Warsh (Qalun and Warsh text from the King Fahd Complex), all available offline
-- English (Sahih International, Muhammad Asad) and French (Hamidullah) translations, with an option to show only the translation
+- 17 translations: English (Sahih International, Muhammad Asad) and 15 languages from QuranEnc.com (French, Spanish, German, Turkish, Indonesian, Urdu, Bengali, Persian, Portuguese, Dutch, Bosnian, Albanian, Hindi, Swahili, Chinese), all offline except Asad
+- Short tafsir (Al-Mukhtasar, from QuranEnc.com) for every ayah in Arabic, English and French, offline: the book icon on an ayah or its menu
 - Continue reading where you stopped, and bookmark any ayah
 - A complete copy of the Quran inside the app, used automatically when you are offline
 - Search a word in all the verses, or find it inside a surah
@@ -123,7 +124,7 @@ A desktop app that brings together what a Muslim needs every day: prayer times, 
 | Desktop app | Electron |
 | Interface | HTML / CSS / JavaScript (no framework) |
 | Prayer times | Aladhan API, cached for offline use; calculated on the device with [PrayTimes](https://praytimes.org) when Aladhan can't be reached (city coordinates: [Open-Meteo](https://open-meteo.com), GeoNames data) |
-| Quran data | Bundled Hafs, Qalun and Warsh text, Sahih International and Hamidullah translations (offline, Hamidullah from [Tanzil.net](https://tanzil.net/trans/)) + AlQuran Cloud API for Muhammad Asad |
+| Quran data | Bundled Hafs, Qalun and Warsh text, Sahih International and 15 [QuranEnc.com](https://quranenc.com) translations (offline, text unchanged, version shown in the app) + AlQuran Cloud API for Muhammad Asad |
 | Audio | mp3quran.net API |
 | Build and distribution | electron-builder, GitHub Actions |
 | Code quality | ESLint, Stylelint, Prettier, TypeScript type checks (JSDoc) |

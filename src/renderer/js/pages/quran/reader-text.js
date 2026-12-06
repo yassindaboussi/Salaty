@@ -57,6 +57,7 @@ function cardsHtml() {
         <span class="ayah-card-num">${fmt(surah)}:${fmt(a.number)}</span>
         <span class="ayah-card-actions">
           <button type="button" class="q-icon-btn" data-action="play" data-ayah="${a.number}" aria-label="${t("quranPlayFromHere")}" data-tip="${t("quranPlayFromHere")}"><i class="fas fa-play" aria-hidden="true"></i></button>
+          ${state.riwaya === "hafs" ? html`<button type="button" class="q-icon-btn" data-action="tafsir" data-ayah="${a.number}" aria-label="${t("quranTafsir")}" data-tip="${t("quranTafsir")}"><i class="fas fa-book-open" aria-hidden="true"></i></button>` : ""}
           <button type="button" class="q-icon-btn" data-action="copy" data-ayah="${a.number}" aria-label="${t("quranCopyAyah")}" data-tip="${t("quranCopyAyah")}"><i class="far fa-copy" aria-hidden="true"></i></button>
           ${bookmarkButton(a.number)}
         </span>

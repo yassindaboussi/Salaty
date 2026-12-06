@@ -1,0 +1,132 @@
+/*
+  Quran page: the tafsir dialog (js/pages/quran/tafsir-dialog.js). The Settings-style dialog of
+  the page (.q-dialog), a little wider for reading: a small "Tafsir" label, the surah and ayah as
+  title, then the Arabic, a line and the tafsir in a body that scrolls on its own; the source and
+  Previous / Next stay at the bottom, so they don't move when the text is longer or shorter.
+*/
+@layer pages {
+  .tafsir-dialog {
+    max-width: 560px;
+    height: min(560px, 82vh);
+    max-height: 82vh;
+  }
+
+  .tafsir-kicker {
+    margin: 0 0 2px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+  }
+
+  .tafsir-head {
+    margin-bottom: 12px;
+    outline: none;
+  }
+
+  .tafsir-head:focus-visible {
+    border-radius: 4px;
+    outline: 2px solid var(--text-primary);
+    outline-offset: 2px;
+  }
+
+  .tafsir-body {
+    flex: 1;
+    min-height: 0;
+    margin-inline: -4px;
+    padding-inline: 4px;
+    overflow-y: auto;
+  }
+
+  .tafsir-ayah {
+    margin: 0;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border-subtle);
+    font-family: var(--font-quran);
+    font-size: 24px;
+    line-height: 2;
+    color: var(--text-primary);
+    text-align: right;
+  }
+
+  /* Arabic-Indic digits: the Quran font draws them as the round ayah mark, as in the reader */
+  .tafsir-ayah-num {
+    color: var(--text-muted);
+    line-height: 1;
+  }
+
+  .tafsir-range {
+    margin: 12px 0 0;
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  .tafsir-text {
+    max-width: 68ch;
+    margin: 12px 0 0;
+    font-size: var(--q-tr-size, 16px);
+    line-height: 1.75;
+    color: var(--text-secondary);
+    user-select: text;
+  }
+
+  .tafsir-text[dir="rtl"] {
+    line-height: 1.9;
+    text-align: right;
+  }
+
+  .tafsir-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .tafsir-source {
+    margin: 0;
+    font-size: 12px;
+    color: var(--text-faint);
+  }
+
+  .tafsir-nav {
+    display: flex;
+    gap: 8px;
+  }
+
+  .tafsir-nav-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 32px;
+    padding: 0 12px;
+    border: 1px solid var(--border-medium);
+    border-radius: var(--radius-md, 8px);
+    background: var(--surface-1);
+    color: var(--text-primary);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .tafsir-nav-btn:disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
+
+  .tafsir-nav-btn:hover:not(:disabled) {
+    background: var(--surface-3);
+  }
+
+  .tafsir-nav-btn i {
+    font-size: 11px;
+  }
+
+  [dir="rtl"] .tafsir-nav-btn i {
+    transform: scaleX(-1);
+  }
+}
