@@ -19,6 +19,7 @@ const PAGES_DIR = path.join(RENDERER_DIR, "pages");
 const EXTERNAL_HOSTS = new Set([
   "github.com",
   "sunnah.com",
+  "quranenc.com", // source of the bundled Quran translations
   "www.youtube.com",
   "commons.wikimedia.org", // sources of the adhan recordings
 ]);

@@ -3,6 +3,9 @@
 const { t } = require("../../core/i18n");
 const { refreshTooltips } = require("../../core/tooltips");
 const { byId, queryAll } = require("../../core/dom");
+const { ipcRenderer } = require("electron");
+const { html, insertHtml } = require("../../utils/html");
+const { QURANENC } = require("../../services/api/alquran-cloud");
 const { state } = require("./state");
 const { loadAyahs, revealAyah } = require("./reader");
 const { saveTranslation, loadLastRead } = require("./storage");
@@ -62,6 +65,20 @@ function updateTranslationUI() {
     langEl.hidden = !lang;
   }
   updateTranslationAvailability();
+  updateTranslationSource();
+}
+
+// QuranEnc asks for its name and the translation's version next to the text.
+function updateTranslationSource() {
+  const q = QURANENC.find((x) => x.id === state.translationId);
+  const box = byId("translationSource", HTMLElement);
+  box.hidden = !q;
+  if (!q) return;
+  byId("translationSourceText", HTMLElement).textContent = t(
+    "translationSource",
+  ).replace("{version}", q.version);
+  byId("translationSourceLink", HTMLElement).dataset.href =
+    `https://quranenc.com/en/browse/${q.key}`;
 }
 
 function setActiveTranslationOption(opt) {
@@ -172,10 +189,31 @@ function onTranslationTriggerKeydown(e) {
   }
 }
 
+/** One group per language (its own name), after the English ones. @param {HTMLElement} list */
+function addQuranEncOptions(list) {
+  for (const q of QURANENC) {
+    insertHtml(
+      list,
+      "beforeend",
+      html`<li class="translation-group-label" role="presentation" aria-hidden="true" lang="${q.lang}">${q.language}</li>
+        <li class="translation-option" id="translationOpt-${q.id.replace(".", "-")}" role="option" aria-selected="false" data-translation="${q.id}">
+          <i class="fas fa-check combo-check" aria-hidden="true"></i>
+          <span class="combo-name">${q.name}</span><span class="pill-lang">${q.lang.toUpperCase()}</span>
+        </li>`,
+    );
+  }
+}
+
 function bindTranslationCombo() {
   const trigger = translationTrigger();
   const list = translationList();
   if (!trigger || !list) return;
+  addQuranEncOptions(list);
+  byId("translationSourceLink", HTMLElement).addEventListener("click", (e) => {
+    const href =
+      e.currentTarget instanceof HTMLElement && e.currentTarget.dataset.href;
+    if (href) ipcRenderer.invoke("open-external", href);
+  });
 
   trigger.addEventListener("click", () => {
     if (isTranslationListOpen()) closeTranslationList();

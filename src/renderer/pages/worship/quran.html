@@ -14,6 +14,7 @@
     <link rel="stylesheet" href="../../css/04-pages/quran.css" />
     <link rel="stylesheet" href="../../css/04-pages/quran-audio.css" />
     <link rel="stylesheet" href="../../css/04-pages/quran-search.css" />
+    <link rel="stylesheet" href="../../css/04-pages/quran-tafsir.css" />
   </head>
   <body class="page-loading">
     <div class="app-container" id="app">
@@ -522,28 +523,7 @@
                       <span class="combo-name">Muhammad Asad</span
                       ><span class="pill-lang">EN</span>
                     </li>
-                    <li
-                      class="translation-group-label"
-                      role="presentation"
-                      aria-hidden="true"
-                    >
-                      Français
-                    </li>
-                    <li
-                      class="translation-option"
-                      id="translationOpt-fr-hamidullah"
-                      role="option"
-                      aria-selected="false"
-                      data-translation="fr.hamidullah"
-                      data-needs-internet="1"
-                    >
-                      <i
-                        class="fas fa-check combo-check"
-                        aria-hidden="true"
-                      ></i>
-                      <span class="combo-name">Hamidullah</span
-                      ><span class="pill-lang">FR</span>
-                    </li>
+                    <!-- the QuranEnc translations: translation-picker.js -->
                   </ul>
                 </div>
                 <p
@@ -554,6 +534,20 @@
                 >
                   Translations follow the Hafs numbering, so they show with Hafs
                   only.
+                </p>
+                <p
+                  class="q-field-hint translation-source"
+                  id="translationSource"
+                  hidden
+                >
+                  <span id="translationSourceText"></span>
+                  <button
+                    type="button"
+                    class="translation-source-link"
+                    id="translationSourceLink"
+                  >
+                    QuranEnc.com
+                  </button>
                 </p>
               </div>
 
@@ -649,6 +643,48 @@
     </div>
 
     <!-- The reciters of the riwaya being read, with ayah timings -->
+    <dialog
+      class="q-dialog tafsir-dialog"
+      id="tafsirDialog"
+      aria-labelledby="tafsirHead"
+    >
+      <p class="tafsir-kicker" data-i18n="quranTafsir">Tafsir</p>
+      <h2 class="q-dialog-head tafsir-head" id="tafsirHead" tabindex="-1"></h2>
+      <button
+        type="button"
+        class="q-dialog-close"
+        id="tafsirClose"
+        data-tooltip="close"
+      >
+        <i class="fas fa-xmark" aria-hidden="true"></i>
+      </button>
+      <div class="tafsir-body" id="tafsirBody"></div>
+      <div class="tafsir-foot">
+        <p class="tafsir-source">
+          <span data-i18n="quranTafsirSource"
+            >Al-Mukhtasar in Tafsir, source:</span
+          >
+          <button
+            type="button"
+            class="translation-source-link"
+            id="tafsirSourceLink"
+          >
+            QuranEnc.com
+          </button>
+        </p>
+        <div class="tafsir-nav">
+          <button type="button" class="tafsir-nav-btn" id="tafsirPrev">
+            <i class="fas fa-chevron-left" aria-hidden="true"></i>
+            <span data-i18n="quranTafsirPrev">Previous</span>
+          </button>
+          <button type="button" class="tafsir-nav-btn" id="tafsirNext">
+            <span data-i18n="quranTafsirNext">Next</span>
+            <i class="fas fa-chevron-right" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+    </dialog>
+
     <dialog
       class="q-dialog"
       id="reciterDialog"
