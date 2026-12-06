@@ -1101,7 +1101,7 @@
     max-height: 280px;
     margin: 0;
     padding: 4px;
-    overflow-y: auto;
+    overflow: hidden auto;
     list-style: none;
 
     /* opaque, so the text behind never shows through */
@@ -1140,6 +1140,9 @@
 
   .translation-option .combo-name {
     flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
     white-space: nowrap;
   }
 
@@ -1290,6 +1293,21 @@
     color: var(--text-faint);
     font-size: 12px;
     line-height: 1.4;
+  }
+
+  .translation-source-link {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--text-secondary);
+    font: inherit;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    cursor: pointer;
+  }
+
+  .translation-source-link:hover {
+    color: var(--text-primary);
   }
 
   .translation-combo.is-off {

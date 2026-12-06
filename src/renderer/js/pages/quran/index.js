@@ -80,8 +80,8 @@ const { bindRecitationBar, listenFrom } = require("./recitation-bar");
 const { bindReciterDialog } = require("./reciter-dialog");
 const { bindRecitationVolume } = require("./recitation-volume");
 const { openAyahMenu, bindAyahMenu } = require("./ayah-menu");
-
-const { TRANSLATIONS } = require("../../services/api/alquran-cloud");
+const { openTafsir, bindTafsirDialog } = require("./tafsir-dialog");
+const { TRANSLATIONS, RENAMED } = require("../../services/api/alquran-cloud");
 
 // Re-draws everything that shows a number after the user switches digit style.
 function refreshNumbers() {
@@ -115,15 +115,18 @@ const AYAH_ACTIONS = {
   play: (/** @type {number} */ ayah) => listenFrom(ayah),
   bookmark: bookmarkAndTell,
   copy: (/** @type {number} */ ayah) => copyAndTell(ayahCopyText(ayah)),
+  tafsir: (/** @type {number} */ ayah) => openTafsir(ayah),
 };
 
-/** The ayah icons in the cards (play, copy, bookmark) and the ﴿n﴾ numbers (their menu). */
+/** The ayah icons in the cards (play, tafsir, copy, bookmark) and the ﴿n﴾ numbers (their menu). */
 function bindAyahActions() {
   byId("ayahList", HTMLElement).addEventListener("click", (e) => {
     const button = /** @type {Element} */ (e.target).closest("[data-action]");
     if (!(button instanceof HTMLButtonElement) || !state.currentSurah) return;
     const action = button.dataset.action;
     if (action === "menu") openAyahMenu(button, AYAH_ACTIONS);
+    else if (action === "tafsir")
+      openTafsir(Number(button.dataset.ayah), button);
     else if (action === "play" || action === "copy" || action === "bookmark")
       AYAH_ACTIONS[action](Number(button.dataset.ayah));
   });
@@ -168,7 +171,7 @@ async function onRiwayaChange() {
 
 function initQuranPage() {
   state.fontSize = loadFontSize();
-  state.translationId = loadTranslation(TRANSLATIONS);
+  state.translationId = loadTranslation(TRANSLATIONS, RENAMED);
   state.riwaya = loadRiwaya();
   state.numerals = resolveNumerals();
   state.filteredSurahs = [...SURAH_META];
@@ -208,6 +211,7 @@ function initQuranPage() {
   bindReaderFind(unfoldPanel);
   bindSelectionBar(copyAndTell);
   bindTranslationCombo();
+  bindTafsirDialog();
   bindRiwaya(onRiwayaChange);
   bindAyahMenu();
   bindReciterDialog();

@@ -67,10 +67,11 @@ function loadFontSize() {
 /** @param {number} n */
 const saveFontSize = (n) => write(KEYS.fontSize, n);
 
-/** @param {Set<string>} allowed */
-function loadTranslation(allowed) {
-  const id = read(KEYS.translation);
-  return typeof id === "string" && allowed.has(id) ? id : "none";
+/** @param {Set<string>} allowed @param {Record<string, string>} [renamed] old id → new id */
+function loadTranslation(allowed, renamed = {}) {
+  const saved = read(KEYS.translation);
+  const id = typeof saved === "string" ? (renamed[saved] ?? saved) : null;
+  return id && allowed.has(id) ? id : "none";
 }
 
 /** @param {string} id */

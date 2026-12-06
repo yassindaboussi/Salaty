@@ -85,7 +85,8 @@ Une application de bureau qui réunit ce dont un musulman a besoin au quotidien 
 - Un lecteur qui affiche les versets en texte continu, comme dans le Mushaf, et non une carte par verset
 - Navigation par sourate ou par juz
 - Trois riwayat : Hafs, Qalun et Warsh (texte de Qalun et Warsh du Complexe du Roi Fahd), toutes disponibles hors connexion
-- Traductions anglaises (Sahih International, Muhammad Asad) et française (Hamidullah), avec l'option de n'afficher que la traduction
+- 17 traductions : anglais (Sahih International, Muhammad Asad) et 15 langues de QuranEnc.com (français, espagnol, allemand, turc, indonésien, ourdou, bengali, persan, portugais, néerlandais, bosnien, albanais, hindi, swahili, chinois), toutes hors ligne sauf Asad
+- Tafsir court (Al-Mukhtasar, de QuranEnc.com) pour chaque verset en arabe, anglais et français, hors ligne : l’icône livre d’un verset ou son menu
 - Reprise de la lecture là où vous vous êtes arrêté, et signets sur n'importe quel verset
 - Une copie complète du Coran dans l'application, utilisée automatiquement hors connexion
 - Recherche d'un mot dans tous les versets, ou dans une sourate
@@ -123,7 +124,7 @@ Une application de bureau qui réunit ce dont un musulman a besoin au quotidien 
 | Application de bureau | Electron |
 | Interface | HTML / CSS / JavaScript (sans framework) |
 | Heures de prière | API Aladhan, mise en cache pour le mode hors connexion ; calculées sur l'appareil avec [PrayTimes](https://praytimes.org) quand Aladhan est injoignable (coordonnées des villes : [Open-Meteo](https://open-meteo.com), données GeoNames) |
-| Données du Coran | Texte Hafs, Qalun et Warsh, traductions Sahih International et Hamidullah intégrés (hors connexion, Hamidullah de [Tanzil.net](https://tanzil.net/trans/)) + API AlQuran Cloud pour Muhammad Asad |
+| Données du Coran | Texte Hafs, Qalun et Warsh, traductions Sahih International et 15 traductions de [QuranEnc.com](https://quranenc.com) intégrées (hors connexion, texte non modifié, version affichée dans l'app) + API AlQuran Cloud pour Muhammad Asad |
 | Audio | API mp3quran.net |
 | Build et distribution | electron-builder, GitHub Actions |
 | Qualité du code | ESLint, Stylelint, Prettier, vérification des types TypeScript (JSDoc) |

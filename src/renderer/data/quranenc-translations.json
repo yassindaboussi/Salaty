@@ -1,0 +1,122 @@
+[
+  {
+    "id": "fr.rashid",
+    "key": "french_rashid",
+    "lang": "fr",
+    "language": "Français",
+    "name": "Rachid Maach",
+    "version": "1.0.3"
+  },
+  {
+    "id": "es.garcia",
+    "key": "spanish_garcia",
+    "lang": "es",
+    "language": "Español",
+    "name": "Isa Garcia",
+    "version": "1.0.2"
+  },
+  {
+    "id": "de.bubenheim",
+    "key": "german_bubenheim",
+    "lang": "de",
+    "language": "Deutsch",
+    "name": "Frank Bubenheim",
+    "version": "1.1.5"
+  },
+  {
+    "id": "tr.rwwad",
+    "key": "turkish_rwwad",
+    "lang": "tr",
+    "language": "Türkçe",
+    "name": "Rowwad Translation Center",
+    "version": "1.0.4"
+  },
+  {
+    "id": "id.affairs",
+    "key": "indonesian_affairs",
+    "lang": "id",
+    "language": "Bahasa Indonesia",
+    "name": "Ministry of Religious Affairs",
+    "version": "1.0.1"
+  },
+  {
+    "id": "ur.junagarhi",
+    "key": "urdu_junagarhi",
+    "lang": "ur",
+    "language": "اردو",
+    "name": "Muhammad Junagarhi",
+    "version": "1.1.3"
+  },
+  {
+    "id": "bn.rwwad",
+    "key": "bengali_rwwad",
+    "lang": "bn",
+    "language": "বাংলা",
+    "name": "Rowwad Translation Center",
+    "version": "1.1.4"
+  },
+  {
+    "id": "fa.ih",
+    "key": "persian_ih",
+    "lang": "fa",
+    "language": "فارسی",
+    "name": "Rowwad Translation Center",
+    "version": "1.1.3"
+  },
+  {
+    "id": "pt.nasr",
+    "key": "portuguese_nasr",
+    "lang": "pt",
+    "language": "Português",
+    "name": "Helmi Nasr",
+    "version": "1.4.1"
+  },
+  {
+    "id": "nl.center",
+    "key": "dutch_center",
+    "lang": "nl",
+    "language": "Nederlands",
+    "name": "Rowwad Translation Center",
+    "version": "2.0.10"
+  },
+  {
+    "id": "bs.rwwad",
+    "key": "bosnian_rwwad",
+    "lang": "bs",
+    "language": "Bosanski",
+    "name": "Rowwad Translation Centre",
+    "version": "2.0.4"
+  },
+  {
+    "id": "sq.nahi",
+    "key": "albanian_nahi",
+    "lang": "sq",
+    "language": "Shqip",
+    "name": "Hassan Nahi",
+    "version": "1.1.0"
+  },
+  {
+    "id": "hi.omari",
+    "key": "hindi_omari",
+    "lang": "hi",
+    "language": "हिन्दी",
+    "name": "Azizul Haq Al-Omari",
+    "version": "1.1.5"
+  },
+  {
+    "id": "sw.rwwad",
+    "key": "swahili_rwwad",
+    "lang": "sw",
+    "language": "Kiswahili",
+    "name": "Rowad Translation Center",
+    "version": "1.0.5"
+  },
+  {
+    "id": "zh.makin",
+    "key": "chinese_makin",
+    "lang": "zh",
+    "language": "中文",
+    "name": "Muhammad Makeen",
+    "version": "1.0.2"
+  }
+]
