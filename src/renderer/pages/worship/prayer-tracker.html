@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data: blob: https://server18.mp3quran.net https://cdn.mp3quran.net; font-src 'self' data:; connect-src 'self' https://api.alquran.cloud https://mp3quran.net https://www.mp3quran.net https://countriesnow.space; media-src 'self' https: blob:; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title data-i18n="prayerTracker">Prayer tracker - Salaty Time</title>
+    <link rel="stylesheet" href="../../css/app.css" />
+    <link rel="stylesheet" href="../../css/04-pages/prayer-tracker.css" />
+  </head>
+
+  <body class="page-loading">
+    <div class="app-container" id="app">
+      <div class="drag-area"></div>
+
+      <div class="tracker-container">
+        <header class="page-header" data-page-header data-back="features">
+          <h1 class="page-header__title" data-i18n="prayerTracker">
+            Prayer tracker
+          </h1>
+        </header>
+
+        <main class="pt-layout">
+          <!-- The selected day: a ring "2 of 5", then a card per prayer -->
+          <section class="pt-main" id="ptMain" aria-labelledby="ptDayTitle">
+            <div class="pt-head">
+              <div class="pt-ring" aria-hidden="true">
+                <svg viewBox="0 0 64 64" class="pt-ring-svg">
+                  <circle class="pt-ring-track" cx="32" cy="32" r="26" />
+                  <circle
+                    class="pt-ring-arc"
+                    id="ptRingArc"
+                    cx="32"
+                    cy="32"
+                    r="26"
+                    stroke-dasharray="0 164"
+                  />
+                </svg>
+                <span class="pt-ring-num" id="ptRingNum">0</span>
+              </div>
+              <div class="pt-head-text">
+                <h2 class="pt-day-title">
+                  <span id="ptDayTitle"></span>
+                  <span class="pt-day-sub" id="ptDaySub"></span>
+                </h2>
+                <p class="pt-day-count" id="ptDayCount" aria-live="polite"></p>
+              </div>
+              <button type="button" class="pt-btn" id="ptBackToday" hidden>
+                <span data-i18n="trackerBackToday">Back to today</span>
+              </button>
+            </div>
+            <ul class="pt-prayers" id="ptPrayers"></ul>
+          </section>
+
+          <aside class="pt-panel">
+            <!-- The week: a tile per day -->
+            <section class="pt-card" aria-labelledby="ptWeekTitle">
+              <div class="pt-card-head">
+                <h3 class="pt-panel-title" id="ptWeekTitle"></h3>
+                <div class="pt-actions">
+                  <button
+                    type="button"
+                    class="pt-btn pt-btn-icon"
+                    id="ptPrevWeek"
+                    data-tooltip="tooltipPrevWeek"
+                  >
+                    <i class="fas fa-chevron-left" aria-hidden="true"></i>
+                  </button>
+                  <button
+                    type="button"
+                    class="pt-btn pt-btn-icon"
+                    id="ptNextWeek"
+                    data-tooltip="tooltipNextWeek"
+                  >
+                    <i class="fas fa-chevron-right" aria-hidden="true"></i>
+                  </button>
+                </div>
+              </div>
+              <div class="pt-week" id="ptWeek"></div>
+            </section>
+
+            <label class="pt-card pt-excused">
+              <span class="pt-excused-text">
+                <span class="pt-excused-label" data-i18n="trackerExcused"
+                  >Excused day</span
+                >
+                <span class="pt-excused-hint" data-i18n="trackerExcusedHint"
+                  >Period or postnatal bleeding: this day isn't counted</span
+                >
+              </span>
+              <span class="toggle-switch">
+                <input type="checkbox" role="switch" id="ptExcused" />
+                <span class="toggle-slider"></span>
+              </span>
+            </label>
+
+            <!-- The last 30 days -->
+            <section class="pt-card" aria-labelledby="ptStatsTitle">
+              <h3
+                class="pt-panel-title"
+                id="ptStatsTitle"
+                data-i18n="trackerLast30"
+              >
+                Last 30 days
+              </h3>
+              <div id="ptStats"></div>
+            </section>
+            <p class="pt-note">
+              <i class="fas fa-lock pt-note-icon" aria-hidden="true"></i>
+              <span data-i18n="trackerPrivate"
+                >Saved only on this computer.</span
+              >
+            </p>
+          </aside>
+        </main>
+      </div>
+    </div>
+
+    <script src="../../js-bundled/prayer-tracker.bundle.js"></script>
+  </body>
+</html>

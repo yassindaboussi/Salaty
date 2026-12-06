@@ -26,5 +26,22 @@
   "widgetSunrise": "الشروق",
   "widgetSunset": "الغروب",
   "widgetMidnight": "منتصف الليل",
-  "widgetLastthird": "الثلث الأخير"
+  "widgetLastthird": "الثلث الأخير",
+  "prayerTracker": "متابعة الصلاة",
+  "trackerOnTime": "في وقتها",
+  "trackerLate": "متأخرة",
+  "trackerNotYet": "لم يحن بعد",
+  "trackerExcused": "يوم عذر",
+  "trackerExcusedHint": "حيض أو نفاس: لا يُحتسب هذا اليوم",
+  "trackerNotMarked": "غير مُعلَّمة",
+  "trackerLast30": "آخر 30 يومًا",
+  "trackerPrayedOf": "صُلِّيت {done} من {total}",
+  "trackerOnTimeCount": "{count} في وقتها",
+  "trackerEmpty": "علِّم صلواتك لترى تقدّمك في كل صلاة.",
+  "trackerPrivate": "محفوظ على هذا الحاسوب فقط.",
+  "tooltipPrevWeek": "الأسبوع السابق",
+  "tooltipNextWeek": "الأسبوع التالي",
+  "trackerAt": "عند {time}",
+  "trackerDayCount": "صُلِّيت {done} من {total}",
+  "trackerBackToday": "العودة إلى اليوم"
 }

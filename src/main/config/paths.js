@@ -35,6 +35,7 @@ const PAGE_GROUPS = Object.freeze({
     "fasting",
     "hijri-calendar",
     "monthly-prayer-times",
+    "prayer-tracker",
   ],
   media: ["albums", "playlist", "radio", "livestreams"],
   widgets: ["prayer-widget", "athkar-popup", "background-player"],

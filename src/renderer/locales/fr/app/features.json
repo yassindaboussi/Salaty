@@ -16,5 +16,6 @@
   "featHintRamadanIn": "Ramadan {when}",
   "featHintRamadanDay": "Jour {day} du Ramadan",
   "featuresMissingFeature": "Il manque une fonctionnalité ?",
-  "featuresSuggestOne": "Proposez-la"
+  "featuresSuggestOne": "Proposez-la",
+  "featTrackerDesc": "Cochez vos cinq prières"
 }

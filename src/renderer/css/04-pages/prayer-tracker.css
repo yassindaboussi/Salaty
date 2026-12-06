@@ -1,0 +1,576 @@
+@layer pages {
+  /* Prayer tracker (js/pages/prayer-tracker). The day on one side: a ring "2 of 5", then a card
+     per prayer drawn like Home's prayer rows (03-components/prayer-cards.css: icon square, name,
+     time). The week (day tiles like the Hijri calendar), the excused-day switch and the last 30
+     days in the side panel (mirrored in Arabic); one column in a narrow window.
+     "Prayed", "today" and "selected" are white, not the theme's accent: on several themes the
+     accent is close to the background (pink, green). */
+
+  .tracker-container {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 16px;
+    gap: 12px;
+    box-sizing: border-box;
+    overflow: hidden;
+  }
+
+  .pt-layout {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 280px;
+    gap: 12px;
+    -webkit-app-region: no-drag;
+  }
+
+  .pt-main,
+  .pt-card {
+    background: var(--surface-subtle);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg, 12px);
+  }
+
+  .pt-main {
+    min-width: 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 16px;
+    overflow: hidden auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--white-a20) transparent;
+  }
+
+  .pt-panel {
+    min-width: 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    overflow: hidden auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--white-a20) transparent;
+  }
+
+  .pt-card {
+    padding: 14px;
+  }
+
+  /* ── The day: ring and title ──────────────────────────────────────────── */
+
+  .pt-head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 12px;
+  }
+
+  .pt-ring {
+    position: relative;
+    flex-shrink: 0;
+    width: 64px;
+    height: 64px;
+  }
+
+  .pt-ring-svg {
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+  }
+
+  [dir="rtl"] .pt-ring-svg {
+    transform: rotate(-90deg) scaleY(-1);
+  }
+
+  .pt-ring-track,
+  .pt-ring-arc {
+    fill: none;
+    stroke-width: 6;
+  }
+
+  .pt-ring-track {
+    stroke: var(--white-a12);
+  }
+
+  .pt-ring-arc {
+    stroke: var(--text-primary);
+    stroke-linecap: round;
+    transition: stroke-dasharray 0.3s ease;
+  }
+
+  .pt-ring-num {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+
+  .pt-head-text {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .pt-day-title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 2px 10px;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+
+  .pt-day-sub {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--text-muted);
+  }
+
+  .pt-day-count {
+    margin-top: 4px;
+    font-size: 13px;
+    color: var(--text-secondary);
+  }
+
+  /* ── The prayer cards (Home's rows) ───────────────────────────────────── */
+
+  .pt-prayers {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .pt-item {
+    display: flex;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .pt-prayer {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 48px;
+    padding: 8px 12px;
+    background: var(--surface-3);
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    color: var(--text-primary);
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+    transition:
+      background 0.15s ease,
+      border-color 0.15s ease;
+  }
+
+  .pt-prayer:disabled {
+    cursor: default;
+  }
+
+  .pt-icon {
+    width: 28px;
+    height: 28px;
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    background: var(--white-a12);
+    border-radius: 6px;
+    color: var(--text-bright);
+    font-size: 14px;
+  }
+
+  .pt-name {
+    flex: 1;
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  .pt-time,
+  .pt-lock {
+    font-size: 14px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .pt-time {
+    color: var(--text-secondary);
+  }
+
+  .pt-lock {
+    color: var(--text-faint);
+  }
+
+  /* the check: an empty circle, filled white once prayed */
+  .pt-check {
+    width: 28px;
+    height: 28px;
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    border: 2px solid var(--white-a30);
+    border-radius: 50%;
+    color: transparent;
+    font-size: 13px;
+    box-sizing: border-box;
+  }
+
+  .is-done .pt-check {
+    background: var(--text-primary);
+    border-color: var(--text-primary);
+    color: var(--bg-primary);
+  }
+
+  .is-locked .pt-prayer {
+    background: transparent;
+  }
+
+  .is-locked .pt-name,
+  .is-locked .pt-icon {
+    opacity: 0.55;
+  }
+
+  .is-excused .pt-prayer {
+    opacity: 0.45;
+  }
+
+  /* "Late": a small chip beside a ticked card */
+  .pt-late,
+  .pt-btn {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 32px;
+    padding: 0 12px;
+    background: var(--surface-1);
+    border: 1px solid var(--border-medium);
+    border-radius: var(--radius-md);
+    color: var(--text-secondary);
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  /* as tall as its card, drawn like it */
+  .pt-late {
+    height: auto;
+    padding: 0 16px;
+    background: var(--surface-3);
+    border-color: var(--border-subtle);
+    border-radius: 8px;
+    font-size: 13px;
+  }
+
+  .pt-btn {
+    color: var(--text-primary);
+  }
+
+  .pt-btn-icon {
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    font-size: 11px;
+  }
+
+  .pt-btn:disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
+
+  .pt-late:hover,
+  .pt-btn:hover:not(:disabled) {
+    background: var(--surface-3);
+    border-color: var(--white-a30);
+    color: var(--text-primary);
+  }
+
+  .pt-late[aria-pressed="true"] {
+    background: var(--text-primary);
+    border-color: var(--text-primary);
+    color: var(--bg-primary);
+  }
+
+  [dir="rtl"] .pt-btn-icon i {
+    transform: scaleX(-1);
+  }
+
+  /* ── The panel: week tiles ────────────────────────────────────────────── */
+
+  .pt-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .pt-actions {
+    display: flex;
+    gap: 6px;
+  }
+
+  .pt-panel-title {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+  }
+
+  .pt-card > .pt-panel-title {
+    margin-bottom: 10px;
+  }
+
+  .pt-week {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 4px;
+  }
+
+  .pt-tile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    padding: 6px 0;
+    background: var(--surface-1);
+    border: 1px solid transparent;
+    border-radius: 8px;
+    color: var(--text-muted);
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .pt-tile:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+
+  .pt-tile:hover:not(:disabled),
+  .pt-tile.is-selected {
+    background: var(--surface-3);
+  }
+
+  .pt-tile.is-selected {
+    border-color: var(--text-primary);
+  }
+
+  .pt-tile-wd {
+    font-size: 10px;
+  }
+
+  .pt-tile-dn {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+
+  .is-today .pt-tile-dn {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .pt-tile-marks {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .pt-tile-mark {
+    width: 16px;
+    height: 3px;
+    border-radius: 2px;
+    background: var(--white-a12);
+  }
+
+  .pt-tile-mark.is-on {
+    background: var(--text-primary);
+  }
+
+  .pt-tile.is-excused .pt-tile-mark {
+    background: transparent;
+  }
+
+  .pt-tile.is-excused .pt-tile-mark:nth-child(3) {
+    background: var(--text-faint);
+  }
+
+  /* ── The panel: excused day ───────────────────────────────────────────── */
+
+  .pt-excused {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+  }
+
+  .pt-excused-text {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .pt-excused-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  .pt-excused-hint {
+    font-size: 12px;
+    line-height: 1.4;
+    color: var(--text-muted);
+  }
+
+  /* ── The panel: last 30 days ──────────────────────────────────────────── */
+
+  .pt-empty {
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--text-muted);
+  }
+
+  .pt-total {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+
+  .pt-total-sub {
+    margin-top: 2px;
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  .pt-bars {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 12px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .pt-bar-row {
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+  }
+
+  .pt-bar-name {
+    color: var(--text-secondary);
+  }
+
+  .pt-bar {
+    display: flex;
+    height: 6px;
+    overflow: hidden;
+    border-radius: 3px;
+    background: var(--white-a12);
+  }
+
+  .pt-bar-on,
+  .pt-key-on {
+    background: var(--text-primary);
+  }
+
+  .pt-bar-late,
+  .pt-key-late {
+    background: var(--text-faint);
+  }
+
+  .pt-bar-num {
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .pt-legend {
+    display: flex;
+    gap: 14px;
+    margin-top: 12px;
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+
+  .pt-legend > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .pt-key {
+    width: 10px;
+    height: 6px;
+    border-radius: 3px;
+  }
+
+  .pt-note {
+    display: flex;
+    gap: 8px;
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--text-faint);
+  }
+
+  .pt-note-icon {
+    margin-top: 3px;
+    font-size: 11px;
+  }
+
+  /* ── Sizes ────────────────────────────────────────────────────────────── */
+
+  .fullscreen-mode .pt-layout {
+    grid-template-columns: minmax(0, 1fr) 320px;
+    gap: 16px;
+  }
+
+  .fullscreen-mode .pt-prayer {
+    min-height: 64px;
+  }
+
+  /* hover last: it must win over the states above */
+  .pt-prayer:hover:not(:disabled) {
+    background: var(--white-a18);
+  }
+
+  .pt-prayer:hover:not(:disabled) .pt-check {
+    border-color: var(--text-primary);
+  }
+
+  .pt-btn[hidden] {
+    display: none;
+  }
+
+  @media (width < 700px) {
+    .tracker-container {
+      overflow-y: auto;
+    }
+
+    .pt-layout {
+      flex: none;
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .pt-main,
+    .pt-panel {
+      overflow: visible;
+    }
+  }
+}

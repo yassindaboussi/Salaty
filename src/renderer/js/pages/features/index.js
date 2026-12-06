@@ -18,6 +18,7 @@ const ROUTES = {
   calendar: "hijri-calendar",
   ramadhan: "ramadan",
   fasting: "fasting",
+  tracker: "prayer-tracker",
   playlist: "albums",
   radio: "radio",
   livestreams: "livestreams",

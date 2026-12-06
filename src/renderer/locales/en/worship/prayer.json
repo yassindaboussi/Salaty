@@ -26,5 +26,22 @@
   "widgetSunrise": "Sunrise",
   "widgetSunset": "Sunset",
   "widgetMidnight": "Midnight",
-  "widgetLastthird": "Last third"
+  "widgetLastthird": "Last third",
+  "prayerTracker": "Prayer tracker",
+  "trackerOnTime": "On time",
+  "trackerLate": "Late",
+  "trackerNotYet": "Not yet",
+  "trackerExcused": "Excused day",
+  "trackerExcusedHint": "Period or postnatal bleeding: this day isn’t counted",
+  "trackerNotMarked": "Not marked",
+  "trackerLast30": "Last 30 days",
+  "trackerPrayedOf": "{done} of {total} prayed",
+  "trackerOnTimeCount": "{count} on time",
+  "trackerEmpty": "Mark your prayers to see how each one is going.",
+  "trackerPrivate": "Saved only on this computer.",
+  "tooltipPrevWeek": "Previous week",
+  "tooltipNextWeek": "Next week",
+  "trackerAt": "at {time}",
+  "trackerDayCount": "{done} of {total} prayed",
+  "trackerBackToday": "Back to today"
 }

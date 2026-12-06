@@ -26,5 +26,22 @@
   "widgetSunrise": "Lever",
   "widgetSunset": "Coucher",
   "widgetMidnight": "Minuit",
-  "widgetLastthird": "Dernier tiers"
+  "widgetLastthird": "Dernier tiers",
+  "prayerTracker": "Suivi des prières",
+  "trackerOnTime": "À l’heure",
+  "trackerLate": "En retard",
+  "trackerNotYet": "Pas encore",
+  "trackerExcused": "Jour excusé",
+  "trackerExcusedHint": "Règles ou lochies : ce jour n’est pas compté",
+  "trackerNotMarked": "Non marquée",
+  "trackerLast30": "30 derniers jours",
+  "trackerPrayedOf": "{done} sur {total} accomplies",
+  "trackerOnTimeCount": "{count} à l’heure",
+  "trackerEmpty": "Marquez vos prières pour voir où vous en êtes pour chacune.",
+  "trackerPrivate": "Enregistré uniquement sur cet ordinateur.",
+  "tooltipPrevWeek": "Semaine précédente",
+  "tooltipNextWeek": "Semaine suivante",
+  "trackerAt": "à {time}",
+  "trackerDayCount": "{done} sur {total} accomplies",
+  "trackerBackToday": "Revenir à aujourd’hui"
 }
