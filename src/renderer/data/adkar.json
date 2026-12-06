@@ -759,5 +759,261 @@
       "category": "دعاء الغضب",
       "grade": "sahih"
     }
+  ],
+  "أدعية السفر": [
+    {
+      "category": "أدعية السفر",
+      "count": "1",
+      "description": "عند ركوب المركب والخروج إلى السفر",
+      "reference": "صحيح مسلم 1342",
+      "reference_en": "Sahih Muslim 1342",
+      "reference_fr": "Sahih Mouslim 1342",
+      "content": "اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ وَإِنَّا إِلَى رَبِّنَا لَمُنْقَلِبُونَ، اللَّهُمَّ إِنَّا نَسْأَلُكَ فِي سَفَرِنَا هَذَا الْبِرَّ وَالتَّقْوَى وَمِنَ الْعَمَلِ مَا تَرْضَى، اللَّهُمَّ هَوِّنْ عَلَيْنَا سَفَرَنَا هَذَا وَاطْوِ عَنَّا بُعْدَهُ، اللَّهُمَّ أَنْتَ الصَّاحِبُ فِي السَّفَرِ وَالْخَلِيفَةُ فِي الأَهْلِ، اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ وَعْثَاءِ السَّفَرِ وَكَآبَةِ الْمَنْظَرِ وَسُوءِ الْمُنْقَلَبِ فِي الْمَالِ وَالأَهْلِ",
+      "grade": "sahih",
+      "description_en": "When you set off on a journey, once seated on your ride",
+      "description_fr": "Au départ d’un voyage, une fois installé sur sa monture"
+    },
+    {
+      "category": "أدعية السفر",
+      "count": "1",
+      "description": "عند الرجوع من السفر، يقال مع دعاء السفر",
+      "reference": "صحيح مسلم 1342",
+      "reference_en": "Sahih Muslim 1342",
+      "reference_fr": "Sahih Mouslim 1342",
+      "content": "آيِبُونَ تَائِبُونَ عَابِدُونَ لِرَبِّنَا حَامِدُونَ",
+      "grade": "sahih",
+      "description_en": "When coming back from a journey, added to the travel dua",
+      "description_fr": "Au retour d’un voyage, ajouté à l’invocation du voyage"
+    },
+    {
+      "category": "أدعية السفر",
+      "count": "1",
+      "description": "عند النزول في مكان: لا يضره شيء حتى يرتحل منه",
+      "reference": "صحيح مسلم 2708",
+      "reference_en": "Sahih Muslim 2708",
+      "reference_fr": "Sahih Mouslim 2708",
+      "content": "أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ",
+      "grade": "sahih",
+      "description_en": "When stopping at a place: nothing will harm you until you leave it",
+      "description_fr": "En s’arrêtant dans un lieu : rien ne vous nuira jusqu’à votre départ"
+    }
+  ],
+  "أدعية الطعام": [
+    {
+      "category": "أدعية الطعام",
+      "count": "1",
+      "description": "قبل الأكل، ثم الأكل باليمين ومما يليك",
+      "reference": "صحيح البخاري 5376 وصحيح مسلم 2022",
+      "reference_en": "Sahih al-Bukhari 5376 and Sahih Muslim 2022",
+      "reference_fr": "Sahih al-Boukhari 5376 et Sahih Mouslim 2022",
+      "content": "بِسْمِ اللَّهِ",
+      "grade": "sahih",
+      "description_en": "Before eating; then eat with your right hand, from what is in front of you",
+      "description_fr": "Avant de manger ; puis manger de la main droite, devant soi"
+    },
+    {
+      "category": "أدعية الطعام",
+      "count": "1",
+      "description": "بعد الفراغ من الطعام",
+      "reference": "صحيح البخاري 5458",
+      "reference_en": "Sahih al-Bukhari 5458",
+      "reference_fr": "Sahih al-Boukhari 5458",
+      "content": "الْحَمْدُ لِلَّهِ كَثِيرًا طَيِّبًا مُبَارَكًا فِيهِ، غَيْرَ مَكْفِيٍّ، وَلاَ مُوَدَّعٍ وَلاَ مُسْتَغْنًى عَنْهُ، رَبَّنَا",
+      "grade": "sahih",
+      "description_en": "After finishing a meal",
+      "description_fr": "Après avoir fini le repas"
+    }
+  ],
+  "دعاء المسجد": [
+    {
+      "category": "دعاء المسجد",
+      "count": "1",
+      "description": "عند دخول المسجد",
+      "reference": "صحيح مسلم 713",
+      "reference_en": "Sahih Muslim 713",
+      "reference_fr": "Sahih Mouslim 713",
+      "content": "اللَّهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ",
+      "grade": "sahih",
+      "description_en": "When entering the mosque",
+      "description_fr": "En entrant à la mosquée"
+    },
+    {
+      "category": "دعاء المسجد",
+      "count": "1",
+      "description": "عند الخروج من المسجد",
+      "reference": "صحيح مسلم 713",
+      "reference_en": "Sahih Muslim 713",
+      "reference_fr": "Sahih Mouslim 713",
+      "content": "اللَّهُمَّ إِنِّي أَسْأَلُكَ مِنْ فَضْلِكَ",
+      "grade": "sahih",
+      "description_en": "When leaving the mosque",
+      "description_fr": "En sortant de la mosquée"
+    }
+  ],
+  "دعاء دخول الخلاء": [
+    {
+      "category": "دعاء دخول الخلاء",
+      "count": "1",
+      "description": "قبل دخول الخلاء",
+      "reference": "صحيح البخاري 142 وصحيح مسلم 375",
+      "reference_en": "Sahih al-Bukhari 142 and Sahih Muslim 375",
+      "reference_fr": "Sahih al-Boukhari 142 et Sahih Mouslim 375",
+      "content": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْخُبُثِ وَالْخَبَائِثِ",
+      "grade": "sahih",
+      "description_en": "Before entering the toilet",
+      "description_fr": "Avant d’entrer aux toilettes"
+    }
+  ],
+  "أدعية المرض": [
+    {
+      "category": "أدعية المرض",
+      "count": "1",
+      "description": "عند عيادة المريض",
+      "reference": "صحيح البخاري 3616",
+      "reference_en": "Sahih al-Bukhari 3616",
+      "reference_fr": "Sahih al-Boukhari 3616",
+      "content": "لاَ بَأْسَ طَهُورٌ إِنْ شَاءَ اللَّهُ",
+      "grade": "sahih",
+      "description_en": "When visiting a sick person",
+      "description_fr": "En rendant visite à un malade"
+    },
+    {
+      "category": "أدعية المرض",
+      "count": "1",
+      "description": "رقية المريض",
+      "reference": "صحيح البخاري 5675",
+      "reference_en": "Sahih al-Bukhari 5675",
+      "reference_fr": "Sahih al-Boukhari 5675",
+      "content": "أَذْهِبِ الْبَاسَ رَبَّ النَّاسِ، اشْفِ وَأَنْتَ الشَّافِي لاَ شِفَاءَ إِلاَّ شِفَاؤُكَ، شِفَاءً لاَ يُغَادِرُ سَقَمًا",
+      "grade": "sahih",
+      "description_en": "Said over a sick person (ruqya)",
+      "description_fr": "Dite sur le malade (roqya)"
+    },
+    {
+      "category": "أدعية المرض",
+      "count": "3",
+      "description": "عند الألم: ضع يدك على موضع الألم وقل ثلاثًا",
+      "reference": "صحيح مسلم 2202",
+      "reference_en": "Sahih Muslim 2202",
+      "reference_fr": "Sahih Mouslim 2202",
+      "content": "بِاسْمِ اللَّهِ",
+      "grade": "sahih",
+      "description_en": "For pain: put your hand where it hurts and say it 3 times",
+      "description_fr": "En cas de douleur : posez la main sur l’endroit douloureux, 3 fois"
+    },
+    {
+      "category": "أدعية المرض",
+      "count": "7",
+      "description": "ثم سبع مرات، واليد على موضع الألم",
+      "reference": "صحيح مسلم 2202",
+      "reference_en": "Sahih Muslim 2202",
+      "reference_fr": "Sahih Mouslim 2202",
+      "content": "أَعُوذُ بِاللَّهِ وَقُدْرَتِهِ مِنْ شَرِّ مَا أَجِدُ وَأُحَاذِرُ",
+      "grade": "sahih",
+      "description_en": "Then 7 times, your hand still where it hurts",
+      "description_fr": "Puis 7 fois, la main toujours sur la douleur"
+    }
+  ],
+  "أدعية المطر والريح": [
+    {
+      "category": "أدعية المطر والريح",
+      "count": "1",
+      "description": "عند نزول المطر",
+      "reference": "صحيح البخاري 1032",
+      "reference_en": "Sahih al-Bukhari 1032",
+      "reference_fr": "Sahih al-Boukhari 1032",
+      "content": "صَيِّبًا نَافِعًا",
+      "grade": "sahih",
+      "description_en": "When it rains",
+      "description_fr": "Quand il pleut"
+    },
+    {
+      "category": "أدعية المطر والريح",
+      "count": "1",
+      "description": "بعد نزول المطر",
+      "reference": "صحيح البخاري 846 وصحيح مسلم 71",
+      "reference_en": "Sahih al-Bukhari 846 and Sahih Muslim 71",
+      "reference_fr": "Sahih al-Boukhari 846 et Sahih Mouslim 71",
+      "content": "مُطِرْنَا بِفَضْلِ اللَّهِ وَرَحْمَتِهِ",
+      "grade": "sahih",
+      "description_en": "After the rain",
+      "description_fr": "Après la pluie"
+    },
+    {
+      "category": "أدعية المطر والريح",
+      "count": "1",
+      "description": "عند هبوب الريح الشديدة",
+      "reference": "صحيح مسلم 899",
+      "reference_en": "Sahih Muslim 899",
+      "reference_fr": "Sahih Mouslim 899",
+      "content": "اللَّهُمَّ إِنِّي أَسْأَلُكَ خَيْرَهَا وَخَيْرَ مَا فِيهَا وَخَيْرَ مَا أُرْسِلَتْ بِهِ، وَأَعُوذُ بِكَ مِنْ شَرِّهَا وَشَرِّ مَا فِيهَا وَشَرِّ مَا أُرْسِلَتْ بِهِ",
+      "grade": "sahih",
+      "description_en": "When a strong wind blows",
+      "description_fr": "Quand souffle un vent fort"
+    }
+  ],
+  "أدعية الهم والكرب": [
+    {
+      "category": "أدعية الهم والكرب",
+      "count": "1",
+      "description": "عند الكرب والشدة",
+      "reference": "صحيح البخاري 6346 وصحيح مسلم 2730",
+      "reference_en": "Sahih al-Bukhari 6346 and Sahih Muslim 2730",
+      "reference_fr": "Sahih al-Boukhari 6346 et Sahih Mouslim 2730",
+      "content": "لاَ إِلَهَ إِلاَّ اللَّهُ الْعَظِيمُ الْحَلِيمُ، لاَ إِلَهَ إِلاَّ اللَّهُ رَبُّ الْعَرْشِ الْعَظِيمِ، لاَ إِلَهَ إِلاَّ اللَّهُ رَبُّ السَّمَوَاتِ، وَرَبُّ الأَرْضِ، وَرَبُّ الْعَرْشِ الْكَرِيمِ",
+      "grade": "sahih",
+      "description_en": "In distress and hardship",
+      "description_fr": "Dans la détresse et l’épreuve"
+    },
+    {
+      "category": "أدعية الهم والكرب",
+      "count": "1",
+      "description": "عند الهم والحزن",
+      "reference": "صحيح البخاري 6369",
+      "reference_en": "Sahih al-Bukhari 6369",
+      "reference_fr": "Sahih al-Boukhari 6369",
+      "content": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَالْعَجْزِ وَالْكَسَلِ، وَالْجُبْنِ وَالْبُخْلِ، وَضَلَعِ الدَّيْنِ، وَغَلَبَةِ الرِّجَالِ",
+      "grade": "sahih",
+      "description_en": "When worried or sad",
+      "description_fr": "En cas de souci ou de tristesse"
+    }
+  ],
+  "أدعية العطاس": [
+    {
+      "category": "أدعية العطاس",
+      "count": "1",
+      "description": "يقولها من عطس",
+      "reference": "صحيح البخاري 6224",
+      "reference_en": "Sahih al-Bukhari 6224",
+      "reference_fr": "Sahih al-Boukhari 6224",
+      "content": "الْحَمْدُ لِلَّهِ",
+      "grade": "sahih",
+      "description_en": "The one who sneezes says",
+      "description_fr": "Celui qui éternue dit"
+    },
+    {
+      "category": "أدعية العطاس",
+      "count": "1",
+      "description": "يرد بها من سمعه",
+      "reference": "صحيح البخاري 6224",
+      "reference_en": "Sahih al-Bukhari 6224",
+      "reference_fr": "Sahih al-Boukhari 6224",
+      "content": "يَرْحَمُكَ اللَّهُ",
+      "grade": "sahih",
+      "description_en": "The one who hears him answers",
+      "description_fr": "Celui qui l’entend répond"
+    },
+    {
+      "category": "أدعية العطاس",
+      "count": "1",
+      "description": "ثم يرد العاطس",
+      "reference": "صحيح البخاري 6224",
+      "reference_en": "Sahih al-Bukhari 6224",
+      "reference_fr": "Sahih al-Boukhari 6224",
+      "content": "يَهْدِيكُمُ اللَّهُ وَيُصْلِحُ بَالَكُمْ",
+      "grade": "sahih",
+      "description_en": "Then the one who sneezed answers",
+      "description_fr": "Puis celui qui a éternué répond"
+    }
   ]
 }

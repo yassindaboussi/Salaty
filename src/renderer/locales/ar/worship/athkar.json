@@ -40,5 +40,14 @@
   "akPanelHide": "إخفاء الأقسام",
   "akPanelShow": "إظهار الأقسام",
   "akOpenSunnah": "اقرأه على sunnah.com",
-  "akOpenQuran": "افتحه في المصحف"
+  "akOpenQuran": "افتحه في المصحف",
+  "akSectionLife": "أدعية اليوم",
+  "cat_travel": "أدعية السفر",
+  "cat_food": "أدعية الطعام",
+  "cat_mosque": "دعاء المسجد",
+  "cat_toilet": "دعاء دخول الخلاء",
+  "cat_illness": "أدعية المرض",
+  "cat_rain": "أدعية المطر والريح",
+  "cat_worry": "أدعية الهم والكرب",
+  "cat_sneeze": "أدعية العطاس"
 }
