@@ -3,7 +3,7 @@
 const { t } = require("../core/i18n");
 const { applyTheme } = require("../core/theme");
 const { state } = require("../core/store");
-const { daysBetween, parseDmy } = require("../core/date-format");
+const { daysBetween, parseDmy, relativeDays } = require("../core/date-format");
 const { ipcRenderer } = require("electron");
 
 /** @type {{ year: number, gregorian: any } | null} */
@@ -65,9 +65,9 @@ async function updateRamadanCountdown(prayerData) {
     );
 
     if (diffDays > 0 && diffDays <= 60) {
-      countdownEl.textContent = t("daysUntilRamadan").replace(
-        "{days}",
-        diffDays,
+      countdownEl.textContent = t("featHintRamadanIn").replace(
+        "{when}",
+        relativeDays(diffDays),
       );
     } else if (diffDays === 0) {
       countdownEl.textContent = t("ramadanMubarak");

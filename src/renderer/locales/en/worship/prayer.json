@@ -12,7 +12,6 @@
   "locationNotSet": "Location not set",
   "stopAdhan": "Stop Adhan",
   "adhanInXmin": "Adhan for {prayer} is in {minutes} minutes",
-  "daysUntilRamadan": "Days until Ramadan: {days}",
   "adhanAlertTitle": "Prayer alert",
   "adhanTipSound": "Adhan with sound · Click: short tone",
   "adhanTipTone": "Short tone · Click: notification only",

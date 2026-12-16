@@ -12,7 +12,6 @@
   "locationNotSet": "الموقع غير محدد",
   "stopAdhan": "إيقاف الأذان",
   "adhanInXmin": "أذان {prayer} بعد {minutes} دقائق",
-  "daysUntilRamadan": "أيام حتى رمضان: {days}",
   "adhanAlertTitle": "تنبيه الصلاة",
   "adhanTipSound": "الأذان بالصوت، انقر: نغمة قصيرة",
   "adhanTipTone": "نغمة قصيرة، انقر: تنبيه فقط",
