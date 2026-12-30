@@ -176,7 +176,8 @@
     "app-builder-lib": {
       "semver": "^7.8.6"
     },
-    "plist": "^5.0.1"
+    "plist": "^5.0.1",
+    "tar": "^8.2.3"
   },
   "allowScripts": {
     "esbuild": true,
