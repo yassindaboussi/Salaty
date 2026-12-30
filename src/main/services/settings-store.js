@@ -22,6 +22,7 @@ const { countryName, regionOf, shownRegion } = require("../../shared/regions");
  * @property {string} [countryCode] ISO 3166
  * @property {string} [timeZone] IANA name
  * @property {import("../../shared/location").Coords} [coords] missing: saved by name only
+ * @property {boolean} [guessed] the app chose between towns of this name
  * @property {boolean} isActive
  * @property {boolean} isFavorite
  * @property {string} createdAt ISO date

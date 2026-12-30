@@ -6,10 +6,8 @@ const check = require("../validate");
 const store = require("../../services/settings-store");
 const { detectLocation } = require("../../services/location-detect");
 const { findPlaces } = require("../../services/place-search");
-const { upgradeLocations } = require("../../services/location-upgrade");
-const { placeOf } = require("../../../shared/location");
-
-const log = require("../../services/logger").logger("Locations");
+const { keepUpgrading } = require("../../services/location-upgrade");
+const { isCoords, placeOf } = require("../../../shared/location");
 
 const UPGRADE_DELAY_MS = 5_000; // after the start-up work
 
@@ -69,6 +67,12 @@ function registerSettingsHandlers({
     return result;
   };
 
+  // locations saved by name get their coordinates in the background (once)
+  const upgradeSaved = () =>
+    keepUpgrading((id, place) =>
+      changeLocations(() => store.updateLocation(id, place)),
+    );
+
   secureIpc.handle("get-locations", () => store.getLocations());
   secureIpc.handle("add-location", (_e, data) => {
     const loc = check.newLocation(data);
@@ -89,6 +93,7 @@ function registerSettingsHandlers({
     const locId = check.locationId(id);
     const ok = locId ? store.setActiveLocation(locId) : false;
     if (ok) onLocationChange?.();
+    if (ok && !isCoords(store.get().coords)) upgradeSaved();
     return ok;
   });
 
@@ -97,12 +102,8 @@ function registerSettingsHandlers({
     const text = check.placeQuery(query);
     return text ? findPlaces(text, check.language(language) ?? "en") : null;
   });
-  // locations saved by name get their coordinates in the background (once)
-  setTimeout(() => {
-    upgradeLocations((id, place) =>
-      changeLocations(() => store.updateLocation(id, place)),
-    ).catch((err) => log.info("adding coordinates failed:", err.message));
-  }, UPGRADE_DELAY_MS);
+  // the active one may have no prayer times until then: no waiting
+  setTimeout(upgradeSaved, isCoords(store.get().coords) ? UPGRADE_DELAY_MS : 0);
   secureIpc.handle("toggle-travel-mode", (_e, enabled) =>
     store.setTravelMode(enabled === true),
   );

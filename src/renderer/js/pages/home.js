@@ -20,6 +20,7 @@ const { initUpdateDialog } = require("../components/update-dialog");
 const { setupConnectionRecovery } = require("../services/connection-recovery");
 const analytics = require("../services/analytics");
 const { byId } = require("../core/dom");
+const { placeOf } = require("../../../shared/location");
 
 /** @type {ReturnType<typeof setInterval> | null} */
 let _prayerTick = null;
@@ -79,6 +80,20 @@ async function initHomePage() {
     screenSizeManager.setBannerVisible(false);
   });
 
+  // before the first load: the saved city may be completed meanwhile (location-upgrade.js)
+  ipcRenderer.removeAllListeners("location-changed");
+  ipcRenderer.on("location-changed", async () => {
+    try {
+      const fresh = await ipcRenderer.invoke("get-settings");
+      if (fresh)
+        state.settings = { ...state.settings, ...placeOf(fresh), ...fresh };
+      await loadPrayerTimes();
+      await updateLocationSwitcher();
+    } catch (e) {
+      console.error("[Home] location-changed", e);
+    }
+  });
+
   revealPage();
 
   await loadPrayerTimes();
@@ -92,18 +107,6 @@ async function initHomePage() {
   // the app crashed last time and the user chose "Report a problem" in the crash dialog
   if (await ipcRenderer.invoke("take-crash-report").catch(() => false))
     openFeedbackDialog({ type: "problem", afterCrash: true });
-
-  ipcRenderer.removeAllListeners("location-changed");
-  ipcRenderer.on("location-changed", async () => {
-    try {
-      const fresh = await ipcRenderer.invoke("get-settings");
-      if (fresh) state.settings = { ...state.settings, ...fresh };
-      await loadPrayerTimes();
-      await updateLocationSwitcher();
-    } catch (e) {
-      console.error("[Home] location-changed", e);
-    }
-  });
 }
 
 module.exports = { initHomePage };

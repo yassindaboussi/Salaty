@@ -217,6 +217,37 @@
     color: var(--white-a85);
   }
 
+  /* The saved city: "Is this your city?", or no times found for it (city-check.js) */
+  .city-check {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 6px 8px;
+    margin-top: 8px;
+    font-size: 13px;
+    color: var(--text-secondary);
+    -webkit-app-region: no-drag;
+  }
+
+  .city-check[hidden] {
+    display: none;
+  }
+
+  .city-check-btn {
+    padding: 3px 10px;
+    font: inherit;
+    color: var(--text-primary);
+    cursor: pointer;
+    background: var(--surface-1);
+    border: 1px solid var(--border-medium);
+    border-radius: 6px;
+  }
+
+  .city-check-btn:hover {
+    background: var(--surface-active);
+  }
+
   /* Prayer Cards Container */
   .prayer-cards-container {
     display: flex;

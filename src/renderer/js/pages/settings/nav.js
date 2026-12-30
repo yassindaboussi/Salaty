@@ -4,6 +4,7 @@
 // The last one opened is remembered (localStorage). The menu and the folded strip of icons
 // open the same categories; ↑ / ↓ / Home / End move between the menu items.
 const { queryAll } = require("../../core/dom");
+const { OPEN_CITY_SEARCH } = require("../../components/location-picker");
 
 const KEY = "settingsPane";
 const DEFAULT_PANE = "prayer";
@@ -17,6 +18,7 @@ const isPane = (key) => panes().some((pane) => pane.dataset.pane === key);
 
 function savedPane() {
   try {
+    if (sessionStorage.getItem(OPEN_CITY_SEARCH)) return DEFAULT_PANE;
     const key = localStorage.getItem(KEY);
     if (key && isPane(key)) return key;
   } catch {

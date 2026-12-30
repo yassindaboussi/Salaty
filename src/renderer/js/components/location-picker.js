@@ -13,16 +13,38 @@ const { isCoords, placeOf } = require("../../../shared/location");
 
 /** @typedef {import("../../../shared/location").Place} Place */
 
+// Set by the home page's "Choose your city" (city-check.js): the box is ready to type in
+const OPEN_CITY_SEARCH = "settingsOpenCitySearch";
+
+/** @param {HTMLInputElement} input */
+function openIfAsked(input) {
+  try {
+    if (!sessionStorage.getItem(OPEN_CITY_SEARCH)) return;
+    sessionStorage.removeItem(OPEN_CITY_SEARCH);
+  } catch {
+    return; // storage unavailable
+  }
+  input.focus({ preventScroll: true });
+  input.scrollIntoView(
+    // "container" (Chromium 140+) is not in TypeScript's DOM types yet
+    /** @type {ScrollIntoViewOptions} */ ({
+      block: "center",
+      container: "nearest",
+    }),
+  );
+}
+
 /** @param {(place: Place) => Promise<boolean>} save */
 function initLocationPicker(save) {
-  const search = createCitySearch(byId("cityInput", HTMLInputElement), choose);
+  const input = byId("cityInput", HTMLInputElement);
+  const search = createCitySearch(input, choose);
   const hint = byId("cityHint", HTMLElement);
   const inexactHint = byId("cityInexactHint", HTMLElement);
 
   function showCurrent() {
     search.show(state.settings);
     // saved by name before the city search, and several towns have this name
-    const isExact = isCoords(state.settings.coords);
+    const isExact = isCoords(state.settings.coords) && !state.settings.guessed;
     hint.hidden = !isExact;
     inexactHint.hidden = isExact;
   }
@@ -58,6 +80,7 @@ function initLocationPicker(save) {
     ),
   );
   showCurrent();
+  openIfAsked(input);
 }
 
-module.exports = { initLocationPicker };
+module.exports = { initLocationPicker, OPEN_CITY_SEARCH };

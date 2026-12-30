@@ -37,5 +37,10 @@
   "placeSearchFailed": "La recherche n'est pas disponible. Vérifiez votre connexion Internet.",
   "placeHint": "Saisissez votre ville, pas votre région ni votre pays. Exemple : Springfield, MA",
   "placeInexactHint": "Plusieurs lieux peuvent porter ce nom. Recherchez votre ville et choisissez-la dans la liste pour des horaires exacts.",
-  "placeSource": "Noms des lieux :"
+  "placeSource": "Noms des lieux :",
+  "isThisYourCity": "{city} : est-ce votre ville ?",
+  "yesMyCity": "Oui",
+  "changeCity": "Modifier",
+  "noTimesForCity": "Aucun horaire trouvé pour {city}. Vérifiez votre connexion Internet ou choisissez votre ville.",
+  "chooseCity": "Choisir votre ville"
 }
