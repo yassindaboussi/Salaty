@@ -6,11 +6,16 @@
 //   - several have the name ("Springfield, United States"): for the active location, the most
 //     likely one, from the computer's clock and the connection's rough position. It is marked
 //     `guessed`, and the home page asks the user to confirm it (city-check.js)
-//   - the other locations wait until they are activated: they may be far from this computer
+//   - none has it: a town whose name is spelled almost the same, also `guessed`
+//   - still none, and no prayer times for the name either: the town the connection is in, if
+//     it is in the saved country, also `guessed`
+//   - what needs a guess waits until the location is activated: it may be far from this computer
 const { searchPlaces } = require("./geocoding");
 const { detectLocation } = require("./location-detect");
+const prayerTimes = require("./prayer-times");
 const store = require("./settings-store");
-const { distanceKm, isCoords } = require("../../shared/location");
+const { bareName, isSameName, isSimilarName } = require("./town-names");
+const { distanceKm, isCoords, placeOf } = require("../../shared/location");
 const { regionOf } = require("../../shared/regions");
 const { cityWithoutDistrict } = require("../../shared/aladhan");
 const log = require("./logger").logger("Locations");
@@ -24,33 +29,44 @@ const RETRY_DELAYS_MS = [60_000, 5 * 60_000, 15 * 60_000, 60 * 60_000];
 
 /** @typedef {import("./geocoding").FoundPlace} FoundPlace */
 
-const plain = (/** @type {string} */ name) =>
-  name.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
-
 /**
- * The towns of the country, biggest first.
+ * The towns of the country, biggest first. Its districts only when no town is left.
  * @param {FoundPlace[]} places @param {string} code ISO 3166
+ * @param {(place: FoundPlace) => boolean} isNamed
  */
-const townsIn = (places, code) =>
-  places
-    .filter((p) => !p.isDistrict && p.countryCode === code)
+function townsIn(places, code, isNamed) {
+  const found = places
+    .filter((p) => p.countryCode === code && isNamed(p))
     .sort((a, b) => b.population - a.population);
+  const towns = found.filter((p) => !p.isDistrict);
+  return towns.length ? towns : found;
+}
 
 /**
  * The towns a saved name may mean, biggest first.
  * @param {string} city @param {string} code ISO 3166
+ * @returns {Promise<{ towns: FoundPlace[], exact: boolean }>} exact: they have this very name
  */
 async function townsNamed(city, code) {
   const name = cityWithoutDistrict(city) || city;
-  const towns = townsIn(await searchPlaces(name), code).filter(
-    (p) => plain(p.city) === plain(name),
-  );
+  const places = await searchPlaces(name);
+  const bare = bareName(name);
+  if (bare !== name) places.push(...(await searchPlaces(bare)));
+
+  const named = townsIn(places, code, (p) => isSameName(p.city, name));
+  if (named.length) return { towns: named, exact: true };
+
   // "Fairfax VA": the service wants a comma before the state
-  const parts = /^(.+?)[\s,]+([A-Za-z]{2})$/.exec(name);
-  if (towns.length || !parts) return towns;
-  return townsIn(await searchPlaces(`${parts[1]}, ${parts[2]}`), code).filter(
-    (p) => plain(p.city) === plain(parts[1]),
-  );
+  const [, town, state] = /^(.+?)[\s,]+([A-Za-z]{2})$/.exec(name) ?? [];
+  if (town) {
+    const inState = await searchPlaces(`${town}, ${state}`);
+    const towns = townsIn(inState, code, (p) => isSameName(p.city, town));
+    if (towns.length) return { towns, exact: true };
+  }
+
+  const similar = (/** @type {FoundPlace} */ p) =>
+    p.population > 0 && isSimilarName(p.city, name);
+  return { towns: townsIn(places, code, similar), exact: false };
 }
 
 /** @param {FoundPlace[]} towns biggest first */
@@ -98,29 +114,56 @@ async function likelyTown(towns) {
 }
 
 /**
+ * The town the connection is in, for a name that no search knows. Only when Aladhan does not
+ * know it either: its times are for the right town, these may be for the next one.
+ * @param {string} code ISO 3166 of the saved country
+ */
+async function townOfConnection(code) {
+  if (await prayerTimes.getToday(store.get())) return null;
+  const here = await detectLocation(); // rejects: tried again later
+  return here.countryCode === code && isCoords(here.coords) ? here : null;
+}
+
+/**
+ * @param {string} city @param {string} code ISO 3166 @param {boolean} isActive
+ * @returns {Promise<import("../../shared/location").Place | null>} null: left as it is
+ */
+async function townOf(city, code, isActive) {
+  const { towns, exact } = await townsNamed(city, code);
+  const clear = exact && isClear(towns);
+  if (!clear && !isActive) return null;
+  const town = clear
+    ? towns[0]
+    : towns.length
+      ? await likelyTown(towns)
+      : await townOfConnection(code);
+  if (!town) return null;
+  // The user's own spelling stays, without a state typed after it. Another name is the one
+  // the times are for: the user is asked if it is their town.
+  const typedState = /[\s,][A-Za-z]{2}$/.test(city);
+  return {
+    ...town,
+    city: exact && !typedState ? city : town.city,
+    guessed: clear ? undefined : true,
+  };
+}
+
+/**
  * @param {import("./settings-store").SavedLocation} location
- * @param {(id: string, place: object) => unknown} save the names stay as the user knows them
+ * @param {(id: string, place: object) => unknown} save
  */
 async function upgrade({ id, city, country, isActive }, save) {
   const code = regionOf(country);
   if (!code) return;
-  const towns = await townsNamed(city, code);
-  const clear = isClear(towns);
-  if (!towns.length || (!clear && !isActive)) return;
-  const town = clear ? towns[0] : await likelyTown(towns);
+  const town = await townOf(city, code, isActive);
+  if (!town) return;
   // edited or deleted meanwhile: the user's choice wins
   const now = store.getLocations().find((l) => l.id === id);
   if (now?.city !== city || now.country !== country || now.coords) return;
-  save(id, {
-    city: /[\s,][A-Za-z]{2}$/.test(city) ? town.city : city,
-    country,
-    region: town.region,
-    countryCode: code,
-    timeZone: town.timeZone,
-    coords: town.coords,
-    guessed: clear ? undefined : true,
-  });
-  log.info(`coordinates added to a saved location${clear ? "" : " (guessed)"}`);
+  save(id, { ...placeOf(town), country, countryCode: code });
+  log.info(
+    `coordinates added to a saved location${town.guessed ? " (guessed)" : ""}`,
+  );
 }
 
 /** @param {(id: string, place: object) => unknown} save */
@@ -128,7 +171,12 @@ async function upgradeLocations(save) {
   const byName = store.getLocations().filter((l) => !isCoords(l.coords));
   // the one in use first
   byName.sort((a, b) => Number(b.isActive) - Number(a.isActive));
-  for (const location of byName) await upgrade(location, save);
+  /** @type {unknown} */
+  let failure = null; // one that fails does not stop the others
+  for (const location of byName) {
+    await upgrade(location, save).catch((err) => (failure ??= err));
+  }
+  if (failure) throw failure;
 }
 
 /** @type {ReturnType<typeof setTimeout> | null} */
