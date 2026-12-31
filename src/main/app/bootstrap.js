@@ -70,7 +70,8 @@ function startApplication() {
       startup.mark("migrated");
       mainWindow = createMainWindow({
         onCloseToTray: (event) => {
-          if (!isQuitting) {
+          // without a tray icon, a hidden window could not be opened again
+          if (!isQuitting && hasTray()) {
             event.preventDefault();
             mainWindow?.hide();
           }
@@ -78,15 +79,19 @@ function startApplication() {
       });
 
       startup.mark("window");
-      createTray({
-        getSettings: settingsStore.get,
-        getMainWindow,
-        onQuit: () => {
-          isQuitting = true;
-          destroyTray();
-          app.quit();
-        },
-      });
+      try {
+        createTray({
+          getSettings: settingsStore.get,
+          getMainWindow,
+          onQuit: () => {
+            isQuitting = true;
+            destroyTray();
+            app.quit();
+          },
+        });
+      } catch (err) {
+        log.error("no tray icon:", err); // the prayer times and the adhan work without it
+      }
 
       connectionManager.initializeConnectionManager(getMainWindow);
       prayerTimerManager.init(getMainWindow, settingsStore.get);
