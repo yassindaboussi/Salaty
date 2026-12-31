@@ -2,7 +2,6 @@
 
 const { ipcRenderer } = require("electron");
 const { t } = require("../core/i18n");
-const { showToast } = require("../core/toast");
 const { clock } = require("../core/time-format");
 const {
   PRAYER_KEYS,
@@ -63,13 +62,13 @@ async function loadPrayerTimes() {
     const loadingEl = document.getElementById("loadingText");
     if (loadingEl) loadingEl.style.display = "none";
     showCityCheck(false);
-    showToast(t("errorLoading"), "error");
   }
 }
 
 function showPrayerData(data) {
   prayerData = data;
   _renderPrayerUI();
+  updateCurrentAndNextPrayer(); // the cards count in the window's height (showCityCheck)
   showCityCheck(true);
   updateRamadanCountdown(prayerData);
 }

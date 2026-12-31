@@ -10,6 +10,10 @@ const ALIASES = {
   czechrepublic: "CZ",
   swaziland: "SZ",
   congo: "CG",
+  democraticrepublicofthecongo: "CD",
+  ivorycoast: "CI",
+  macedonia: "MK",
+  stvincentandthegrenadines: "VC",
   macau: "MO",
   vaticancitystate: "VA",
   pitcairn: "PN",
@@ -52,17 +56,23 @@ function regionOf(country) {
   return regions.get(key) ?? null;
 }
 
+/**
+ * The current code: Intl also names retired ones, "DD" is "Germany" too.
+ * @param {string} code
+ */
+const currentCode = (code) => new Intl.Locale(`und-${code}`).region ?? code;
+
 /** @param {string} key a normalized name */
 function findRegion(key) {
   const names = ["en", "fr", "ar"].map(
     (lang) =>
       new Intl.DisplayNames([lang], { type: "region", fallback: "none" }),
   );
-  // in A-Z order, so a current code wins over an old one with the same name (FR before FX)
   for (let a = 65; a <= 90; a++) {
     for (let b = 65; b <= 90; b++) {
       const code = String.fromCharCode(a, b);
-      if (names.some((dn) => normalize(dn.of(code) ?? "") === key)) return code;
+      if (names.some((dn) => normalize(dn.of(code) ?? "") === key))
+        return currentCode(code);
     }
   }
   return null;
