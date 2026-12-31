@@ -67,16 +67,13 @@ const pages = {
       : PAGE_ROUTE_MAP.index,
 };
 
-const icons = {
-  app:
-    process.platform === "darwin"
-      ? path.join(ASSETS_DIR, "icons", "app_icon.png")
-      : path.join(ASSETS_DIR, "icons", "app_icon.ico"),
-  tray:
-    process.platform === "darwin"
-      ? path.join(ASSETS_DIR, "icons", "app_icon.png")
-      : path.join(ASSETS_DIR, "icons", "app_icon.ico"),
-};
+// .ico files are read on Windows only: on Linux, a tray icon made from one throws
+const ICON = path.join(
+  ASSETS_DIR,
+  "icons",
+  process.platform === "win32" ? "app_icon.ico" : "app_icon.png",
+);
+const icons = { app: ICON, tray: ICON };
 
 // The adhan the pages play. An app:// page cannot load file:// media, so it is served too.
 
