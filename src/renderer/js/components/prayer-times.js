@@ -21,6 +21,7 @@ const {
 } = require("../core/dates");
 const { state, prayerIcons } = require("../core/store");
 const { shortLabelOf } = require("./city-search");
+const { showCityCheck } = require("./city-check");
 const { updateRamadanCountdown } = require("./ramadan-countdown");
 const { playShortTone } = require("./adhan-player");
 const screenSizeManager = require("../core/screen-size");
@@ -59,6 +60,9 @@ async function loadPrayerTimes() {
   } catch (err) {
     console.error("[Prayer] loadPrayerTimes:", err);
     if (locationEl) locationEl.textContent = t("errorLoading");
+    const loadingEl = document.getElementById("loadingText");
+    if (loadingEl) loadingEl.style.display = "none";
+    showCityCheck(false);
     showToast(t("errorLoading"), "error");
   }
 }
@@ -66,6 +70,7 @@ async function loadPrayerTimes() {
 function showPrayerData(data) {
   prayerData = data;
   _renderPrayerUI();
+  showCityCheck(true);
   updateRamadanCountdown(prayerData);
 }
 

@@ -12,6 +12,7 @@
  * @property {string} [countryCode] ISO 3166
  * @property {string} [timeZone] IANA name
  * @property {Coords} [coords] missing: saved by name only (before the city search)
+ * @property {boolean} [guessed] the app chose between towns of this name; not confirmed yet
  */
 
 const PLACE_KEYS = /** @type {const} */ ([
@@ -21,6 +22,7 @@ const PLACE_KEYS = /** @type {const} */ ([
   "countryCode",
   "timeZone",
   "coords",
+  "guessed",
 ]);
 
 // Within this distance two answers mean the same town: a detection from the IP address is

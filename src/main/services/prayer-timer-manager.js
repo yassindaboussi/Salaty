@@ -72,7 +72,9 @@ function init(getMainWindowFn, settingsFn) {
   });
 }
 
-function reloadPrayerData() {
+// After a change of the settings: a load that began before it is for the old ones.
+async function reloadPrayerData() {
+  if (loading) await loading;
   return _loadPrayerData();
 }
 function getPrayerData() {

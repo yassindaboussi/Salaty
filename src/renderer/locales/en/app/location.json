@@ -37,5 +37,10 @@
   "placeSearchFailed": "The search isn't available. Check your internet connection.",
   "placeHint": "Type your city, not your state or country. Example: Springfield, MA",
   "placeInexactHint": "More than one place may have this name. Search for your city and choose it from the list to get exact times.",
-  "placeSource": "Place names:"
+  "placeSource": "Place names:",
+  "isThisYourCity": "Is {city} your city?",
+  "yesMyCity": "Yes",
+  "changeCity": "Change",
+  "noTimesForCity": "No prayer times found for {city}. Check your internet connection, or choose your city.",
+  "chooseCity": "Choose your city"
 }

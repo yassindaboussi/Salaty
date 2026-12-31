@@ -23,8 +23,8 @@ Salaty Time ("App", "we", "us", "our") is a lightweight Electron-based Islamic p
    - These locations are stored **only on your device**
    - They are **never sent to us** — only to the [Aladhan API](https://aladhan.com) to calculate prayer times
    - What you type in the city search is sent to [Open-Meteo](https://open-meteo.com), which answers with the matching places and their coordinates (the town's, not your exact position)
-   - For a city saved with an older version, the app sends its name to Open-Meteo to add its coordinates
-   - **Auto Detect Location** (only when you press it) asks [freeipapi.com](https://freeipapi.com) to guess your city and its coordinates from your IP address. **Travel Mode** (if you turn it on) does the same when the app starts
+   - For a city saved with an older version, the app sends its name to Open-Meteo to add its coordinates. If several towns have that name, it also asks [freeipapi.com](https://freeipapi.com) once for your approximate position, to choose the right one
+   - **Auto Detect Location** (when you press it) asks [freeipapi.com](https://freeipapi.com) to guess your city and its coordinates from your IP address. **Travel Mode** (if you turn it on) does the same when the app starts
    - All of these requests use encrypted HTTPS connections
    - You can delete this at any time via Settings
 
